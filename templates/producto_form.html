@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar Producto' if producto else 'Nuevo Producto' }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header {{ 'bg-warning' if producto else 'bg-primary text-white' }}">
+                <strong>{{ 'Editar Producto ' + producto.clave.strip() if producto else 'Registrar Nuevo Producto' }}</strong>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Clave (6 caracteres)</label>
+                        <input type="text" name="clave" maxlength="6" class="form-control"
+                               value="{{ producto.clave.strip() if producto else '' }}"
+                               {{ 'readonly' if producto else 'required' }}>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <input type="text" name="descripcion" maxlength="80" class="form-control"
+                               value="{{ producto.descripcion if producto else '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Unidad</label>
+                        <input type="text" name="unidad" maxlength="10" class="form-control"
+                               value="{{ producto.unidad.strip() if producto else '' }}" placeholder="Pieza" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Precio</label>
+                        <input type="number" step="0.01" name="precio" class="form-control"
+                               value="{{ producto.precio.replace('$', '').replace(',', '') if producto else '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Existencia</label>
+                        <input type="number" name="existencia" class="form-control"
+                               value="{{ producto.existencia if producto else '' }}" required>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('productos') }}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-success">
+                            {{ 'Actualizar Producto' if producto else 'Guardar Producto' }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
